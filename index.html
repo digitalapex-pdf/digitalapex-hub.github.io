@@ -1,20 +1,511 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DIGITAL APEX - Free online PDF and image tools.">
+<title>DIGITAL APEX — Free Online Tools</title>
+<style>
+:root{--navy:#10233f;--blue:#2563eb;--sky:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--bg:#f7f9fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between}
+.brand{font-size:22px;font-weight:850;color:var(--navy)}
+.brand span{color:var(--blue)}
+.hero{background:linear-gradient(125deg,#10233f,#174ea6);color:white;padding:60px 20px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,50px)}
+.hero p{color:#dbeafe}
+.search{width:min(560px,100%);padding:15px;border:0;border-radius:10px;margin-top:20px;font-size:16px}
+.wrap{max-width:1120px;margin:38px auto;padding:0 22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tool,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
+.tool .ico{font-size:28px;margin-bottom:12px}
+.tool p,.note{color:var(--muted);font-size:14px;line-height:1.6}
+button,.action{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#1d4ed8}
+.panel{display:none;margin-top:22px}
+.panel.active{display:block}
+.drop{border:2px dashed #b8c8e0;border-radius:12px;padding:25px;text-align:center}
+.drop input{display:block;margin:15px auto}
+.panel input{max-width:100%;padding:10px;margin:8px;border:1px solid var(--line);border-radius:7px}
+.panel label{display:block;font-weight:bold;margin-top:12px}
+.status{color:var(--muted);font-size:14px;margin-top:12px;white-space:pre-wrap}
+.ad{margin:28px 0;border:1px dashed #cbd5e1;padding:20px;text-align:center;color:#94a3b8;background:white}
+.premium{background:#eef4ff;padding:24px;border-radius:15px;margin-top:25px}
+footer{text-align:center;padding:28px;color:var(--muted);margin-top:35px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.hero{padding:40px 15px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+<div class="brand">DIGITAL <span>APEX</span></div>
+<small>Free Online Tools</small>
+</div>
+</header>
+
+<section class="hero">
+<h1>All Your File Tools, In One Place.</h1>
+<p>Convert, Compress and Manage Your PDF and Images Easily.</p>
+<input class="search" id="search" type="search" placeholder="Search tools...">
+</section>
+
+<main class="wrap">
+<h2>Popular Tools</h2>
+<p>Choose a tool to get started — no account required.</p>
+
+<div class="grid" id="tools">
+
+<article class="tool" data-name="jpg to pdf image">
+<div class="ico">🖼️</div>
+<h3>JPG to PDF</h3>
+<p>Convert multiple images into PDF.</p>
+<button onclick="openTool('jpgpdf')">Use Tool</button>
+</article>
+
+<article class="tool" data-name="image compressor">
+<div class="ico">📦</div>
+<h3>Image Compressor</h3>
+<p>Reduce image file size.</p>
+<button onclick="openTool('compress')">Use Tool</button>
+</article>
+
+<article class="tool" data-name="pdf to jpg">
+<div class="ico">📄</div>
+<h3>PDF to JPG</h3>
+<p>Convert PDF pages into JPG images.</p>
+<button onclick="openTool('pdfjpg')">Use Tool</button>
+</article>
+
+<article class="tool" data-name="pdf merge">
+<div class="ico">🧩</div>
+<h3>PDF Merge</h3>
+<p>Combine multiple PDF files.</p>
+<button onclick="openTool('merge')">Use Tool</button>
+</article>
+
+<article class="tool" data-name="pdf split">
+<div class="ico">✂️</div>
+<h3>PDF Split</h3>
+<p>Extract selected pages from PDF.</p>
+<button onclick="openTool('split')">Use Tool</button>
+</article>
+
+<article class="tool" data-name="pdf optimize">
+<div class="ico">🗜️</div>
+<h3>PDF Optimize</h3>
+<p>Re-save and optimize PDF structure.</p>
+<button onclick="openTool('pdfcompress')">Use Tool</button>
+</article>
+
+<article class="tool" data-name="image resize">
+<div class="ico">📐</div>
+<h3>Image Resize</h3>
+<p>Resize image dimensions.</p>
+<button onclick="openTool('resize')">Use Tool</button>
+</article>
+
+<article class="tool" data-name="image crop">
+<div class="ico">🖼️</div>
+<h3>Image Crop</h3>
+<p>Crop your image.</p>
+<button onclick="openTool('crop')">Use Tool</button>
+</article>
+
+<article class="tool" data-name="qr code generator">
+<div class="ico">🔳</div>
+<h3>QR Code Generator</h3>
+<p>Create QR codes from links or text.</p>
+<button onclick="openTool('qr')">Use Tool</button>
+</article>
+
+<article class="tool" data-name="word to pdf">
+<div class="ico">📝</div>
+<h3>Word to PDF</h3>
+<p>Convert Word document text into PDF.</p>
+<button onclick="openTool('wordpdf')">Use Tool</button>
+</article>
+
+</div>
+
+<section class="panel" id="jpgpdf">
+<h3>JPG to PDF</h3>
+<div class="drop">Select JPG or PNG images
+<input id="imagesPdf" type="file" accept="image/jpeg,image/png" multiple>
+</div>
+<p class="note">Each image will be placed on a separate PDF page.</p>
+<button class="action" onclick="makePdf()">Create PDF</button>
+<div class="status" id="jpgStatus"></div>
+</section>
+
+<section class="panel" id="compress">
+<h3>Image Compressor</h3>
+<div class="drop">Choose an image
+<input id="compressFile" type="file" accept="image/*">
+</div>
+<label>Quality: <span id="qval">70%</span></label>
+<input id="quality" type="range" min="20" max="95" value="70" oninput="document.getElementById('qval').textContent=this.value+'%'">
+<button class="action" onclick="compressImage()">Compress & Download</button>
+<div class="status" id="compressStatus"></div>
+</section>
+
+<section class="panel" id="pdfjpg">
+<h3>PDF to JPG</h3>
+<div class="drop">Select PDF
+<input id="pdfFile" type="file" accept="application/pdf">
+</div>
+<button class="action" onclick="convertPdf()">Convert PDF to JPG</button>
+<div class="status" id="pdfStatus"></div>
+</section>
+
+<section class="panel" id="merge">
+<h3>PDF Merge</h3>
+<div class="drop">Select two or more PDFs
+<input id="mergeFiles" type="file" accept="application/pdf" multiple>
+</div>
+<button class="action" onclick="mergePdfs()">Merge PDFs</button>
+<div class="status" id="mergeStatus"></div>
+</section>
+
+<section class="panel" id="split">
+<h3>PDF Split</h3>
+<div class="drop">Select PDF
+<input id="splitFile" type="file" accept="application/pdf">
+</div>
+<label>Pages (example: 1-3,5)</label>
+<input id="pageRange" type="text" placeholder="1-3,5">
+<button class="action" onclick="splitPdf()">Extract Pages</button>
+<div class="status" id="splitStatus"></div>
+</section>
+
+<section class="panel" id="pdfcompress">
+<h3>PDF Optimize</h3>
+<div class="drop">Select PDF
+<input id="optFile" type="file" accept="application/pdf">
+</div>
+<button class="action" onclick="optimizePdf()">Optimize PDF</button>
+<div class="status" id="optStatus"></div>
+</section>
+
+<section class="panel" id="resize">
+<h3>Image Resize</h3>
+<div class="drop">Select Image
+<input id="resizeFile" type="file" accept="image/*">
+</div>
+<label>Width (px)</label>
+<input id="resizeW" type="number" value="1200">
+<label>Height (px)</label>
+<input id="resizeH" type="number" value="1200">
+<button class="action" onclick="resizeImage()">Resize Image</button>
+<div class="status" id="resizeStatus"></div>
+</section>
+
+<section class="panel" id="crop">
+<h3>Image Crop</h3>
+<div class="drop">Select Image
+<input id="cropFile" type="file" accept="image/*">
+</div>
+<label>X</label><input id="cropX" type="number" value="0">
+<label>Y</label><input id="cropY" type="number" value="0">
+<label>Width</label><input id="cropW" type="number" value="800">
+<label>Height</label><input id="cropH" type="number" value="800">
+<button class="action" onclick="cropImage()">Crop Image</button>
+<div class="status" id="cropStatus"></div>
+</section>
+
+<section class="panel" id="qr">
+<h3>QR Code Generator</h3>
+<label>Enter Text or URL</label>
+<input id="qrText" type="text" placeholder="https://example.com">
+<button class="action" onclick="makeQr()">Generate QR Code</button>
+<div id="qrResult" class="status"></div>
+</section>
+
+<section class="panel" id="wordpdf">
+<h3>Word to PDF</h3>
+<div class="drop">Select DOCX File
+<input id="wordFile" type="file" accept=".docx">
+</div>
+<p class="note">Basic text conversion. Complex formatting may not be preserved.</p>
+<button class="action" onclick="wordToPdf()">Convert to PDF</button>
+<div class="status" id="wordStatus"></div>
+</section>
+
+<div class="ad">Advertisement space — Google AdSense can be added after approval.</div>
+
+<section class="premium">
+<h3>Premium Tools</h3>
+<p>Advanced tools and extra features are planned for a future release. Core tools are free.</p>
+</section>
+
+</main>
+
 <footer>
-  © <span id="year"></span> DIGITAL APEX. All Rights Reserved.
-  <br>Files are processed in your browser and are not uploaded to our server.
-
-  <p style="margin-top:18px">
-    <a href="about.html">About Us</a> |
-    <a href="contact.html">Contact Us</a> |
-    <a href="privacy-policy.html">Privacy Policy</a> |
-    <a href="terms.html">Terms &amp; Conditions</a>
-  </p>
-
-  <p>
-    Email: <a href="mailto:montumalviya521@gmail.com">montumalviya521@gmail.com</a>
-    <br>
-    WhatsApp: <a href="https://wa.me/917425901609">+91 74259 01609</a>
-    <br>
-    Jaipur, Rajasthan, India
-  </p>
+© <span id="year"></span> DIGITAL APEX. All Rights Reserved.
+<br>Files are processed in your browser and are not uploaded to our server.
 </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+if(window.pdfjsLib){
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+
+function openTool(id){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+const p=document.getElementById(id);
+p.classList.add('active');
+p.scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('search').addEventListener('input',e=>{
+const q=e.target.value.toLowerCase();
+document.querySelectorAll('.tool').forEach(t=>{
+t.style.display=t.dataset.name.includes(q)||t.innerText.toLowerCase().includes(q)?'':'none';
+});
+});
+
+function loadImg(src){
+return new Promise((res,rej)=>{
+const i=new Image();
+i.onload=()=>res(i);
+i.onerror=()=>rej(new Error('Image could not be read'));
+i.src=src;
+});
+}
+
+function downloadBlob(blob,name){
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download=name;
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+async function makePdf(){
+const files=[...document.getElementById('imagesPdf').files];
+const s=document.getElementById('jpgStatus');
+if(!files.length){s.textContent='Please select images.';return}
+if(!window.jspdf){s.textContent='PDF library failed to load.';return}
+try{
+const {jsPDF}=window.jspdf;
+let pdf=null;
+for(const f of files){
+const data=await new Promise((res,rej)=>{
+const r=new FileReader();
+r.onload=()=>res(r.result);
+r.onerror=rej;
+r.readAsDataURL(f);
+});
+const img=await loadImg(data);
+const w=img.width,h=img.height;
+const orient=w>h?'landscape':'portrait';
+if(!pdf)pdf=new jsPDF({orientation:orient,unit:'pt',format:[w,h]});
+else pdf.addPage([w,h],orient);
+pdf.addImage(data,f.type==='image/png'?'PNG':'JPEG',0,0,w,h);
+}
+pdf.save('digital-apex-images.pdf');
+s.textContent='PDF created successfully.';
+}catch(e){s.textContent='Error: '+e.message}
+}
+
+async function compressImage(){
+const f=document.getElementById('compressFile').files[0];
+const s=document.getElementById('compressStatus');
+if(!f){s.textContent='Please select an image.';return}
+try{
+const url=URL.createObjectURL(f);
+const img=await loadImg(url);
+const c=document.createElement('canvas');
+c.width=img.width;c.height=img.height;
+c.getContext('2d').drawImage(img,0,0);
+const q=Number(document.getElementById('quality').value)/100;
+const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+if(!blob)throw new Error('Compression failed');
+downloadBlob(blob,'digital-apex-compressed.jpg');
+s.textContent='Original: '+(f.size/1024).toFixed(1)+' KB | Compressed: '+(blob.size/1024).toFixed(1)+' KB';
+URL.revokeObjectURL(url);
+}catch(e){s.textContent='Error: '+e.message}
+}
+
+async function convertPdf(){
+const f=document.getElementById('pdfFile').files[0];
+const s=document.getElementById('pdfStatus');
+if(!f){s.textContent='Please select a PDF.';return}
+if(!window.pdfjsLib){s.textContent='PDF library failed to load.';return}
+try{
+s.textContent='Converting...';
+const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+for(let n=1;n<=doc.numPages;n++){
+const page=await doc.getPage(n);
+const vp=page.getViewport({scale:1.6});
+const canvas=document.createElement('canvas');
+canvas.width=vp.width;canvas.height=vp.height;
+await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+const a=document.createElement('a');
+a.href=canvas.toDataURL('image/jpeg',.9);
+a.download='digital-apex-page-'+n+'.jpg';
+a.click();
+await new Promise(r=>setTimeout(r,250));
+}
+s.textContent='Converted '+doc.numPages+' pages.';
+}catch(e){s.textContent='Error: '+e.message}
+}
+
+async function mergePdfs(){
+const files=[...document.getElementById('mergeFiles').files];
+const s=document.getElementById('mergeStatus');
+if(files.length<2){s.textContent='Select at least two PDFs.';return}
+try{
+const out=await PDFLib.PDFDocument.create();
+for(const f of files){
+const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+const pages=await out.copyPages(src,src.getPageIndices());
+pages.forEach(p=>out.addPage(p));
+}
+downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),'digital-apex-merged.pdf');
+s.textContent='PDF files merged successfully.';
+}catch(e){s.textContent='Merge failed: '+e.message}
+}
+
+function parsePages(str,total){
+const set=new Set();
+for(const part of str.split(',')){
+const v=part.trim();
+if(!v)continue;
+const m=v.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+if(!m)throw new Error('Use format like 1-3,5.');
+let a=+m[1],b=m[2]?+m[2]:a;
+if(a<1||b<a||b>total)throw new Error('Invalid page numbers.');
+for(let i=a;i<=b;i++)set.add(i-1);
+}
+return [...set].sort((a,b)=>a-b);
+}
+
+async function splitPdf(){
+const f=document.getElementById('splitFile').files[0];
+const s=document.getElementById('splitStatus');
+if(!f){s.textContent='Select a PDF.';return}
+try{
+const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+const idx=parsePages(document.getElementById('pageRange').value,src.getPageCount());
+if(!idx.length)throw new Error('Enter pages to extract.');
+const out=await PDFLib.PDFDocument.create();
+const pages=await out.copyPages(src,idx);
+pages.forEach(p=>out.addPage(p));
+downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),'digital-apex-split.pdf');
+s.textContent='Pages extracted successfully.';
+}catch(e){s.textContent='Split failed: '+e.message}
+}
+
+async function optimizePdf(){
+const f=document.getElementById('optFile').files[0];
+const s=document.getElementById('optStatus');
+if(!f){s.textContent='Select a PDF.';return}
+try{
+const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+const bytes=await doc.save({useObjectStreams:true});
+downloadBlob(new Blob([bytes],{type:'application/pdf'}),'digital-apex-optimized.pdf');
+s.textContent='PDF saved. File size reduction is not guaranteed.';
+}catch(e){s.textContent='Error: '+e.message}
+}
+
+async function resizeImage(){
+const f=document.getElementById('resizeFile').files[0];
+const s=document.getElementById('resizeStatus');
+const w=+document.getElementById('resizeW').value;
+const h=+document.getElementById('resizeH').value;
+if(!f||!w||!h){s.textContent='Choose image and valid dimensions.';return}
+try{
+const u=URL.createObjectURL(f);
+const img=await loadImg(u);
+const c=document.createElement('canvas');
+c.width=w;c.height=h;
+c.getContext('2d').drawImage(img,0,0,w,h);
+const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+downloadBlob(blob,'digital-apex-resized.png');
+URL.revokeObjectURL(u);
+s.textContent='Image resized successfully.';
+}catch(e){s.textContent='Resize failed: '+e.message}
+}
+
+async function cropImage(){
+const f=document.getElementById('cropFile').files[0];
+const s=document.getElementById('cropStatus');
+if(!f){s.textContent='Choose an image.';return}
+try{
+const u=URL.createObjectURL(f);
+const img=await loadImg(u);
+const x=Math.max(0,+document.getElementById('cropX').value||0);
+const y=Math.max(0,+document.getElementById('cropY').value||0);
+const w=Math.min(+document.getElementById('cropW').value||0,img.width-x);
+const h=Math.min(+document.getElementById('cropH').value||0,img.height-y);
+if(!w||!h)throw new Error('Invalid crop area.');
+const c=document.createElement('canvas');
+c.width=w;c.height=h;
+c.getContext('2d').drawImage(img,x,y,w,h,0,0,w,h);
+const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+downloadBlob(blob,'digital-apex-cropped.png');
+URL.revokeObjectURL(u);
+s.textContent='Image cropped successfully.';
+}catch(e){s.textContent='Crop failed: '+e.message}
+}
+
+function makeQr(){
+const val=document.getElementById('qrText').value.trim();
+const box=document.getElementById('qrResult');
+box.innerHTML='';
+if(!val){box.textContent='Enter text or URL.';return}
+if(!window.QRCode){box.textContent='QR library failed to load.';return}
+const target=document.createElement('div');
+box.appendChild(target);
+new QRCode(target,{text:val,width:220,height:220});
+setTimeout(()=>{
+const canvas=target.querySelector('canvas');
+if(!canvas)return;
+const a=document.createElement('a');
+a.textContent='Download QR Code';
+a.className='action';
+a.style.display='inline-block';
+a.style.marginTop='12px';
+a.href=canvas.toDataURL('image/png');
+a.download='digital-apex-qr.png';
+box.appendChild(a);
+},300);
+}
+
+async function wordToPdf(){
+const f=document.getElementById('wordFile').files[0];
+const s=document.getElementById('wordStatus');
+if(!f){s.textContent='Choose a DOCX file.';return}
+if(!window.mammoth||!window.jspdf){s.textContent='Required library failed to load.';return}
+try{
+const result=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});
+const {jsPDF}=window.jspdf;
+const pdf=new jsPDF();
+const lines=pdf.splitTextToSize(result.value||'No readable text found.',180);
+let y=15;
+for(const line of lines){
+if(y>280){pdf.addPage();y=15}
+pdf.text(line,15,y);
+y+=7;
+}
+pdf.save('digital-apex-word.pdf');
+s.textContent='Converted. Complex formatting may not be preserved.';
+}catch(e){s.textContent='Conversion failed: '+e.message}
+}
+</script>
+</body>
+</html>
